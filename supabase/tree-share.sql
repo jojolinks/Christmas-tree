@@ -27,7 +27,6 @@ create table if not exists public.tree_shares (
 );
 create index if not exists tree_shares_owner on public.tree_shares (owner_id);
 
-
 create table if not exists public.tree_share_sessions (
   share_id uuid primary key,
   target_id uuid not null,

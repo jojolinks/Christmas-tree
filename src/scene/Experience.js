@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { THEMES, QUALITY_PRESETS } from '../config/themes.js';
+import { FIXED_THEME_ID, THEMES, QUALITY_PRESETS } from '../config/themes.js';
 import { TreeParticles } from './TreeParticles.js';
 import { RibbonMesh } from './RibbonMesh.js';
 import { SparkBurst } from './SparkBurst.js';
@@ -100,7 +100,7 @@ export class Experience {
       Math.min(window.innerWidth, window.innerHeight) < 650;
 
     this.quality = 'medium';
-    this.themeId = 'classicEmerald';
+    this.themeId = FIXED_THEME_ID;
     this.targetTheme = THEMES[this.themeId];
 
     this.lerpState = {
@@ -340,7 +340,7 @@ export class Experience {
   }
 
   setTheme(themeId) {
-    if (!THEMES[themeId]) return;
+    if (themeId !== FIXED_THEME_ID) return;
     this.themeId = themeId;
     this.targetTheme = THEMES[themeId];
     this.photoWall.setThemeAccent(this.targetTheme.accent);

@@ -115,7 +115,7 @@ export const THEMES = {
   },
 };
 
-export const THEME_ORDER = ['classicEmerald', 'pinkGold', 'auroraIce', 'violetNebula'];
+export const FIXED_THEME_ID = 'violetNebula';
 
 export const QUALITY_PRESETS = {
   low: {

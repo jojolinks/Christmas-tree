@@ -1,4 +1,4 @@
-import { THEMES, THEME_ORDER } from '../config/themes.js';
+import { THEMES } from '../config/themes.js';
 import { normalizeImageFile } from '../storage/PhotoStore.js';
 import { MAX_SHARE_PHOTOS, treeShareUrl } from '../storage/TreeShare.js';
 import { TreeShareDialog } from './TreeShareDialog.js';
@@ -41,7 +41,6 @@ export class Controls {
     this.btnMode = document.getElementById('btn-mode');
     this.btnPhotoFireworks = document.getElementById('btn-photo-fireworks');
     this.modeLabel = document.getElementById('mode-label');
-    this.themeGroup = document.getElementById('theme-group');
     this.selectQuality = document.getElementById('select-quality');
     this.btnCam = document.getElementById('btn-cam');
     this.btnPhotos = document.getElementById('btn-photos');
@@ -105,12 +104,10 @@ export class Controls {
     this.blessing = sharedTree ? sharedTree.blessing : this._loadBlessing();
     this._preloadBlessingFonts(this.blessing);
 
-    this.themeButtons = new Map();
     this.editingGreeting = false;
     this.savedGreeting = (sharedTree ? sharedTree.greeting : localStorage.getItem(GREETING_STORAGE_KEY)) || DEFAULT_GREETING;
 
     this._initGreeting();
-    this._initThemeDots();
     this._initHintText();
     this._bindEvents();
     this.applyThemeUI(this.experience.themeId);
@@ -121,8 +118,6 @@ export class Controls {
     this.sound?.setOnChange?.(() => this.syncSoundUI());
     if (sharedTree) {
       document.body.classList.add('shared-mode');
-      this.experience.setTheme(sharedTree.themeId);
-      this.applyThemeUI(this.experience.themeId);
       this.btnBlessing.classList.add('hidden');
       this.greetingEl.removeAttribute('title');
       this.greetingEl.removeAttribute('aria-label');
@@ -399,27 +394,6 @@ export class Controls {
     this.greetingEl.textContent = this.savedGreeting;
   }
 
-  _initThemeDots() {
-    this.themeGroup.innerHTML = '';
-    for (const id of THEME_ORDER) {
-      const theme = THEMES[id];
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'theme-dot';
-      btn.style.background = theme.swatch;
-      btn.title = theme.name;
-      btn.setAttribute('aria-label', `切换${theme.name}主题`);
-      btn.dataset.themeId = id;
-      btn.addEventListener('click', () => {
-        this.experience.setTheme(id);
-        this.applyThemeUI(id);
-        this.sound?.playSfx('theme');
-      });
-      this.themeGroup.appendChild(btn);
-      this.themeButtons.set(id, btn);
-    }
-  }
-
   _initHintText() {
     this._hintTipTimer = 0;
     this._autoplayHintActive = false;
@@ -479,9 +453,6 @@ export class Controls {
     root.setProperty('--greeting-color', theme.textColor);
     root.setProperty('--greeting-shadow', theme.textShadow);
 
-    for (const [id, btn] of this.themeButtons) {
-      btn.classList.toggle('active', id === themeId);
-    }
   }
 
   syncRotateUI() {

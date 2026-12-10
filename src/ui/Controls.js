@@ -13,7 +13,7 @@ import {
 const GREETING_STORAGE_KEY = 'galaxy_tree_greeting';
 const BLESSING_STORAGE_KEY = 'galaxy_tree_blessing';
 const DEFAULT_GREETING = 'Merry Christmas';
-const INTRO_POETRY_HOLD_MS = 30_000;
+const INTRO_POETRY_HOLD_MS = 5_000;
 
 const DEFAULT_BLESSING = {
   to: 'TO: 李小姐',
@@ -318,9 +318,6 @@ export class Controls {
     });
 
     // 右侧祝福语逐字打印
-    const cursor = document.createElement('span');
-    cursor.className = 'typing-cursor';
-
     let t = 80;
     let lastCharacterAt = t;
     const toChars = Array.from(this.blessing.to || '');
@@ -328,7 +325,6 @@ export class Controls {
       toChars.forEach((_, i) => {
         schedule(() => {
           this.poetryToEl.textContent = toChars.slice(0, i + 1).join('');
-          this.poetryToEl.appendChild(cursor);
         }, t);
         t += 36;
       });
@@ -349,7 +345,6 @@ export class Controls {
       chars.forEach((_, ci) => {
         schedule(() => {
           lineDiv.textContent = chars.slice(0, ci + 1).join('');
-          lineDiv.appendChild(cursor);
         }, t);
         t += 38;
       });
@@ -357,9 +352,8 @@ export class Controls {
       t += 120;
     });
 
-    // 最后一个字出现后保留 30 秒，再淡出 3 秒并检查是否有内容可播放。
+    // 最后一个字出现后保留 5 秒，再淡出 3 秒并检查是否有内容可播放。
     schedule(() => {
-      cursor.remove();
       this.introPoetry.classList.add('is-fading');
       this.introPoetry.classList.remove('is-visible');
       schedule(async () => {

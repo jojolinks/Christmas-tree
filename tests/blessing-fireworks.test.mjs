@@ -122,7 +122,7 @@ function mockOpening(t) {
   });
 }
 
-test('keeps the blessing visible for 30 seconds, then fades for three seconds before fireworks', async (t) => {
+test('keeps the blessing visible for five seconds, then fades for three seconds before fireworks', async (t) => {
   const controls = mockOpening(t);
   await controls.playIntroPoetry();
 
@@ -135,9 +135,9 @@ test('keeps the blessing visible for 30 seconds, then fades for three seconds be
   t.mock.timers.tick(1);
   assert.equal(line.textContent, '祝福');
   assert.equal(startedFading(), false);
-  t.mock.timers.tick(29000);
+  t.mock.timers.tick(4900);
   assert.equal(startedFading(), false);
-  t.mock.timers.tick(1000);
+  t.mock.timers.tick(100);
   assert.equal(startedFading(), true);
   t.mock.timers.tick(2999);
   assert.equal(controls.finale.play.mock.callCount(), 0);
@@ -158,7 +158,7 @@ test('keeps the default opening blessing and skips automatic fireworks on an emp
   await controls.playIntroPoetry();
   t.mock.timers.tick(3000);
   assert.ok(controls.poetryLinesEl.children[0].textContent.length > 0);
-  t.mock.timers.tick(30000);
+  t.mock.timers.tick(5000);
   t.mock.timers.tick(4000);
   await Promise.resolve();
   assert.equal(controls.finale.play.mock.callCount(), 0);
@@ -180,7 +180,7 @@ test('automatic fireworks still play with a saved signer, firework text, or uplo
   const controls = mockOpening(t);
   const playOpening = async () => {
     await controls.playIntroPoetry();
-    t.mock.timers.tick(30000);
+    t.mock.timers.tick(5000);
     t.mock.timers.tick(10000);
     t.mock.timers.tick(3000);
   };

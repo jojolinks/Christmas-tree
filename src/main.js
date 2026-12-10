@@ -81,7 +81,6 @@ async function start() {
   const photoStore = sharedTree ? null : new PhotoStore();
 
   const experience = new Experience(canvas, {
-    onStatus: (info) => controls?.updateStatus(info),
     onError: (msg) => showFatalError(msg),
     onSpark: () => sound.playSpark((experience._ndc?.x || 0) * 0.65),
     onFireworkSound: (type, detail) => sound.playFireworkEvent(type, detail),
@@ -161,11 +160,6 @@ async function start() {
     () => controls.setToolbarHidden(true)
   );
   syncPlayback();
-  controls.updateStatus({
-    count: experience.treeParticles.particleCount,
-    mode: experience.mode,
-    theme: experience.targetTheme.name,
-  });
 }
 
 start().catch((err) => {

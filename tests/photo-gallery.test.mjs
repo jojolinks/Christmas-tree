@@ -38,7 +38,7 @@ test('a completed fireworks show scatters the scene while a cancelled or failed 
     targetTheme: THEMES.pinkGold,
     onPhotoFireworksChange(playing, failed) { events.push([playing, failed]); },
     playFireworksWithoutPhotos(complete) { finishPlain = complete; },
-    onFocusChange() {}, onReticleUpdate() {}, _emitStatus() {},
+    onFocusChange() {}, onReticleUpdate() {},
   });
   experience._initScene();
   const show = experience.photoFireworks;

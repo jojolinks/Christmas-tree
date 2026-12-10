@@ -1,5 +1,5 @@
 /**
- * 主题预设与画质档位配置
+ * 主题预设与最高画质配置
  * 每个主题包含 5 组 HDR 调色板颜色（供着色器平滑插值）、顶部五角星色彩、
  * 宇宙背景渐变、地面薄雾、螺旋丝带色、以及界面祝福语与星光粒子色彩。
  */
@@ -117,32 +117,11 @@ export const THEMES = {
 
 export const FIXED_THEME_ID = 'violetNebula';
 
-export const QUALITY_PRESETS = {
-  low: {
-    id: 'low',
-    label: '流畅',
-    scaleDesktop: 0.16,
-    scaleMobile: 0.12,
-    maxDpr: 1.0,
-    maxDim: 1280,
-    sizeBoost: 1.24,
-  },
-  medium: {
-    id: 'medium',
-    label: '标准',
-    scaleDesktop: 0.30,
-    scaleMobile: 0.20,
-    maxDpr: 1.25,
-    maxDim: 1600,
-    sizeBoost: 1.14,
-  },
-  high: {
-    id: 'high',
-    label: '精细',
-    scaleDesktop: 0.56,
-    scaleMobile: 0.35,
-    maxDpr: 1.5,
-    maxDim: 1920,
-    sizeBoost: 1.04,
-  },
+export const QUALITY_PRESET = {
+  id: 'high',
+  scaleDesktop: 0.56,
+  scaleMobile: 0.35,
+  maxDpr: 1.5,
+  maxDim: 1920,
+  sizeBoost: 1.04,
 };

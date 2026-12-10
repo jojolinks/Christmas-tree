@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FIXED_THEME_ID, THEMES, QUALITY_PRESETS } from '../config/themes.js';
+import { FIXED_THEME_ID, THEMES, QUALITY_PRESET } from '../config/themes.js';
 import { TreeParticles } from './TreeParticles.js';
 import { RibbonMesh } from './RibbonMesh.js';
 import { SparkBurst } from './SparkBurst.js';
@@ -80,7 +80,6 @@ void main() {
 export class Experience {
   constructor(canvas, options = {}) {
     this.canvas = canvas;
-    this.onStatus = options.onStatus || (() => {});
     this.onError = options.onError || (() => {});
     this.onSpark = options.onSpark || (() => {});
     this.onCanvasTap = options.onCanvasTap || (() => {});
@@ -99,7 +98,6 @@ export class Experience {
       window.matchMedia('(pointer: coarse)').matches ||
       Math.min(window.innerWidth, window.innerHeight) < 650;
 
-    this.quality = 'medium';
     this.themeId = FIXED_THEME_ID;
     this.targetTheme = THEMES[this.themeId];
 
@@ -150,11 +148,6 @@ export class Experience {
     this.renderW = 0;
     this.renderH = 0;
 
-    // FPS 统计
-    this.fpsFrames = 0;
-    this.fpsWindowStart = performance.now();
-    this.currentFps = 0;
-
     this.dragging = new Map();
     this.lastPinchDist = 0;
     this.pointerDownMeta = null;
@@ -171,7 +164,8 @@ export class Experience {
     this._initScene();
     this._initPostprocessing();
     this._bindEvents();
-    this.setQuality(this.quality);
+    const scale = this.mobile ? QUALITY_PRESET.scaleMobile : QUALITY_PRESET.scaleDesktop;
+    this.treeParticles.rebuild(scale, QUALITY_PRESET.sizeBoost);
     this._resize();
     this._startLoop();
   }
@@ -312,39 +306,11 @@ export class Experience {
     this.bloomReady = true;
   }
 
-  _emitStatus(ms) {
-    this.onStatus({
-      count: this.treeParticles.particleCount,
-      ms,
-      mode: this.mode,
-      theme: this.targetTheme.name,
-      fps: this.currentFps,
-    });
-  }
-
-  setQuality(qualityId) {
-    const preset = QUALITY_PRESETS[qualityId] || QUALITY_PRESETS.medium;
-    this.quality = preset.id;
-    const scale = this.mobile ? preset.scaleMobile : preset.scaleDesktop;
-    const t0 = performance.now();
-    const count = this.treeParticles.rebuild(scale, preset.sizeBoost);
-    const ms = Math.round(performance.now() - t0);
-    this._resize();
-    this.onStatus({
-      count,
-      ms,
-      mode: this.mode,
-      theme: this.targetTheme.name,
-      fps: this.currentFps,
-    });
-  }
-
   setTheme(themeId) {
     if (themeId !== FIXED_THEME_ID) return;
     this.themeId = themeId;
     this.targetTheme = THEMES[themeId];
     this.photoWall.setThemeAccent(this.targetTheme.accent);
-    this._emitStatus();
   }
 
   setMode(mode) {
@@ -365,7 +331,6 @@ export class Experience {
       this.onReticleUpdate({ visible: false });
     }
     this.onFocusChange(this.focusedPhotoId);
-    this._emitStatus();
   }
 
   startCountdown() {
@@ -440,7 +405,6 @@ export class Experience {
     this.targetDistance = this.distance;
     this.onReticleUpdate({ visible: false });
     this.onFocusChange(photoId);
-    this._emitStatus();
     return true;
   }
 
@@ -481,19 +445,10 @@ export class Experience {
     this.photoReleaseAt = Infinity;
     this.mode = target === 'SCATTER' ? 'SCATTER' : 'TREE';
     this.onFocusChange(null);
-    this._emitStatus();
   }
 
   setAutoRotate(v) {
     this.autoRotate = Boolean(v);
-  }
-
-  resetView() {
-    this.focusedPhotoId = null;
-    this.targetYaw = -Math.PI / 2;
-    this.targetPitch = 0.36;
-    this.targetDistance = this._defaultDistance();
-    this.setMode('TREE');
   }
 
   replayIntro() {
@@ -771,9 +726,8 @@ export class Experience {
     const cssW = Math.max(1, this.canvas.clientWidth || window.innerWidth);
     const cssH = Math.max(1, this.canvas.clientHeight || window.innerHeight);
 
-    const preset = QUALITY_PRESETS[this.quality] || QUALITY_PRESETS.medium;
-    let dpr = Math.min(window.devicePixelRatio || 1, this.mobile ? Math.min(1.2, preset.maxDpr) : preset.maxDpr);
-    let maxDim = this.mobile ? 960 : preset.maxDim;
+    let dpr = Math.min(window.devicePixelRatio || 1, this.mobile ? Math.min(1.2, QUALITY_PRESET.maxDpr) : QUALITY_PRESET.maxDpr);
+    let maxDim = this.mobile ? 960 : QUALITY_PRESET.maxDim;
     if (this.gesturePerformanceMode) {
       dpr = Math.min(dpr, this.mobile ? 0.95 : 1.15);
       maxDim = Math.min(maxDim, this.mobile ? 760 : 1280);
@@ -1030,15 +984,6 @@ export class Experience {
         this.onFirstFrame();
       }
 
-      // 每 500ms 刷新一次 FPS
-      this.fpsFrames++;
-      const fpsElapsed = now - this.fpsWindowStart;
-      if (fpsElapsed >= 500) {
-        this.currentFps = Math.round((this.fpsFrames * 1000) / fpsElapsed);
-        this.fpsFrames = 0;
-        this.fpsWindowStart = now;
-        this._emitStatus();
-      }
     };
     this.rafId = requestAnimationFrame(tick);
   }

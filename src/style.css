@@ -118,32 +118,16 @@ body.landscape-rotated #scene {
   letter-spacing: 0.025em;
   color: var(--greeting-color);
   text-shadow: var(--greeting-shadow);
-  cursor: text;
+  cursor: default;
   user-select: none;
   padding: 6px 14px;
   border-radius: 10px;
   border: 1px solid transparent;
-  transition: border-color 0.25s ease, background 0.25s ease, color 0.45s ease, text-shadow 0.45s ease;
+  transition: color 0.45s ease, text-shadow 0.45s ease;
   max-width: calc(46 * var(--view-w));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.greeting:hover {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: rgba(16, 10, 22, 0.28);
-}
-
-.greeting[contenteditable="true"] {
-  user-select: text;
-  outline: none;
-  border-color: var(--accent);
-  background: rgba(12, 8, 18, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  max-width: calc(72 * var(--view-w));
-  white-space: normal;
 }
 
 .toolbar {
@@ -218,10 +202,6 @@ body.toolbar-hidden .toolbar {
     width: max-content;
   }
 
-  .status {
-    width: 0;
-  }
-
   .hint {
     animation: welcome-hint 7s ease forwards;
   }
@@ -244,8 +224,7 @@ body.toolbar-hidden .toolbar {
   margin: 0 2px;
 }
 
-.tool-btn,
-select {
+.tool-btn {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -267,21 +246,7 @@ select {
   gap: 5px;
 }
 
-select {
-  display: inline-block;
-  white-space: nowrap;
-  padding-right: 20px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e9d1ad' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-position: right 4px center;
-  background-repeat: no-repeat;
-}
-
-select::picker-icon {
-  display: none;
-}
-
-.tool-btn:hover,
-select:hover {
+.tool-btn:hover {
   background: rgba(255, 235, 214, 0.12);
 }
 
@@ -299,24 +264,6 @@ select:hover {
   min-width: 32px;
   justify-content: center;
   padding: 0 6px;
-}
-
-.quality-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding-left: 4px;
-}
-
-.quality-title {
-  font-size: 11px;
-  color: rgba(240, 215, 190, 0.78);
-  white-space: nowrap;
-}
-
-option {
-  color: #141218;
-  background: #fff;
 }
 
 .cam-dot {
@@ -505,18 +452,6 @@ option {
   text-shadow: 0 1px 3px #000;
 }
 
-.status {
-  flex-basis: 100%;
-  padding: 5px 7px 2px;
-  border-top: 1px solid rgba(255, 232, 204, 0.14);
-  color: rgba(251, 232, 214, 0.55);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  user-select: none;
-  pointer-events: none;
-}
-
 .brand-mark {
   position: fixed;
   right: 16px;
@@ -558,7 +493,6 @@ option {
 }
 
 .tool-btn:focus-visible,
-select:focus-visible,
 .toolbar-restore:focus-visible,
 .sound-toggle:focus-visible {
   outline: 2px solid var(--accent);
@@ -701,11 +635,8 @@ select:focus-visible,
   }
 
   .divider,
-  .quality-wrap,
-  .status,
   .brand-mark,
-  body.shared-mode #make-own-tree,
-  body.shared-mode #btn-reset {
+  body.shared-mode #make-own-tree {
     display: none !important;
   }
 
@@ -811,7 +742,6 @@ select:focus-visible,
 .toolbar,
 .toolbar-restore,
 .hint,
-.status,
 .brand-mark {
   transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease, background 0.25s ease, color 0.45s ease, text-shadow 0.45s ease;
@@ -1094,17 +1024,9 @@ a.tool-btn {
   top: calc(25 * var(--view-h));
   max-width: calc(32 * var(--view-w));
   text-align: left;
-  pointer-events: auto;
-  cursor: text;
   padding: 12px 16px;
   border-radius: 12px;
   border: 1px solid transparent;
-  transition: border-color 0.25s ease, background 0.25s ease;
-}
-
-.poetry-letter:hover {
-  border-color: rgba(255, 232, 204, 0.2);
-  background: rgba(14, 10, 22, 0.32);
 }
 
 .intro-poetry.is-fading .poetry-letter {
@@ -1232,7 +1154,6 @@ body.intro-pending .greeting,
 body.intro-pending:not(.mobile-playback) .toolbar,
 body.intro-pending:not(.mobile-playback) .toolbar-restore,
 body.intro-pending .hint,
-body.intro-pending .status,
 body.intro-pending .brand-mark {
   opacity: 0;
   transform: translateY(10px);

@@ -13,15 +13,16 @@ import {
 const GREETING_STORAGE_KEY = 'galaxy_tree_greeting';
 const BLESSING_STORAGE_KEY = 'galaxy_tree_blessing';
 const DEFAULT_GREETING = 'Merry Christmas';
+const INTRO_POETRY_HOLD_MS = 30_000;
 
 const DEFAULT_BLESSING = {
-  to: 'TO: 亲爱的你',
+  to: 'TO: 李小姐',
   lines: [
-    '圣诞快乐！',
-    '但愿这个冬天，爱与好运同在，',
-    '在无法预料的未来里，',
-    '我们平安就好。',
-    '祝眉目舒展，顺问冬安。',
+    '聖誕節快樂！',
+    '新的一年要勇敢做自己呦，',
+    '認真吃飯睡好覺在，',
+    '永遠幸福。',
+    '永遠向上啊。',
   ],
 };
 
@@ -41,12 +42,9 @@ export class Controls {
     this.btnMode = document.getElementById('btn-mode');
     this.btnPhotoFireworks = document.getElementById('btn-photo-fireworks');
     this.modeLabel = document.getElementById('mode-label');
-    this.selectQuality = document.getElementById('select-quality');
     this.btnCam = document.getElementById('btn-cam');
     this.btnPhotos = document.getElementById('btn-photos');
     this.photoBadge = document.getElementById('photo-badge');
-    this.btnBlessing = document.getElementById('btn-blessing');
-    this.btnReset = document.getElementById('btn-reset');
     this.btnFull = document.getElementById('btn-full');
     this.btnToolbarHide = document.getElementById('btn-toolbar-hide');
     this.btnToolbarShow = document.getElementById('btn-toolbar-show');
@@ -73,11 +71,9 @@ export class Controls {
     this.camProgress = document.getElementById('cam-progress');
     this.camProgressBar = document.getElementById('cam-progress-bar');
     this.camError = document.getElementById('cam-error');
-    this.statusEl = document.getElementById('status');
     this.hintEl = document.getElementById('hint');
 
     this.introPoetry = document.getElementById('intro-poetry');
-    this.poetryLetter = document.getElementById('poetry-letter');
     this.poetryToEl = document.getElementById('poetry-to');
     this.poetryLinesEl = document.getElementById('poetry-lines');
     this.poetryTimers = [];
@@ -104,7 +100,6 @@ export class Controls {
     this.blessing = sharedTree ? sharedTree.blessing : this._loadBlessing();
     this._preloadBlessingFonts(this.blessing);
 
-    this.editingGreeting = false;
     this.savedGreeting = (sharedTree ? sharedTree.greeting : localStorage.getItem(GREETING_STORAGE_KEY)) || DEFAULT_GREETING;
 
     this._initGreeting();
@@ -118,10 +113,6 @@ export class Controls {
     this.sound?.setOnChange?.(() => this.syncSoundUI());
     if (sharedTree) {
       document.body.classList.add('shared-mode');
-      this.btnBlessing.classList.add('hidden');
-      this.greetingEl.removeAttribute('title');
-      this.greetingEl.removeAttribute('aria-label');
-      this.poetryLetter.removeAttribute('title');
       document.getElementById('photo-edit-actions').classList.add('hidden');
       const makeTree = document.getElementById('make-own-tree');
       makeTree.href = treeShareUrl();
@@ -366,7 +357,7 @@ export class Controls {
       t += 120;
     });
 
-    // 最后一个字出现后淡出 3 秒，再检查是否有内容可播放。
+    // 最后一个字出现后保留 30 秒，再淡出 3 秒并检查是否有内容可播放。
     schedule(() => {
       cursor.remove();
       this.introPoetry.classList.add('is-fading');
@@ -387,7 +378,7 @@ export class Controls {
           this._setOpeningPlaying(false);
         });
       }, 3000);
-    }, lastCharacterAt);
+    }, lastCharacterAt + INTRO_POETRY_HOLD_MS);
   }
 
   _initGreeting() {
@@ -469,29 +460,20 @@ export class Controls {
     if (hideGreeting && this.openingPlaying) {
       this.cancelIntroPoetry();
     }
-    this.modeLabel.textContent = isScatter ? '聚合成树' : '星云散开';
+    this.modeLabel.textContent = isScatter ? '聚合成树' : '星雲散開';
     this.btnMode.classList.toggle('active', hideGreeting);
   }
 
   _syncGreetingVisibility() {
     const hidden = this.experience.mode !== 'TREE' || this.experience.photoFireworks.hasPhotos;
-    if (hidden && this.editingGreeting) this._finishEditGreeting(true);
     this.greetingEl.inert = hidden;
     this.greetingEl.classList.toggle('greeting-hidden', hidden);
-  }
-
-  updateStatus({ count, ms, mode, theme, fps }) {
-    const modeText =
-      mode === 'SCATTER' ? '星云态' : mode === 'FOCUS' ? '照片聚焦' : '圣诞树';
-    const fpsPart = fps ? ` · ${fps} FPS` : '';
-    const timePart = ms !== undefined ? ` · ${ms} ms` : '';
-    this.statusEl.textContent = `${count.toLocaleString()} 粒子 · ${theme} · ${modeText}${fpsPart}${timePart}`;
   }
 
   syncPhotoFireworksUI(playing, failed) {
     this.btnPhotoFireworks.classList.toggle('active', playing);
     this.btnPhotoFireworks.setAttribute('aria-pressed', String(playing));
-    this.btnPhotoFireworks.textContent = playing ? '停止烟花' : '烟花秀';
+    this.btnPhotoFireworks.textContent = playing ? '停止煙花' : '煙花秀';
     this._syncGreetingVisibility();
     if (!playing && this.plainFireworksActive) {
       this.plainFireworksActive = false;
@@ -701,41 +683,12 @@ export class Controls {
     prev.visible = true;
   }
 
-  _beginEditGreeting() {
-    if (this.shared || this.editingGreeting) return;
-    this.editingGreeting = true;
-    this.savedGreeting = this.greetingEl.textContent.trim() || DEFAULT_GREETING;
-    this.greetingEl.contentEditable = 'true';
-    this.greetingEl.focus();
-
-    const sel = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(this.greetingEl);
-    sel.removeAllRanges();
-    sel.addRange(range);
-  }
-
-  _finishEditGreeting(save) {
-    if (!this.editingGreeting) return;
-    this.editingGreeting = false;
-    this.greetingEl.contentEditable = 'false';
-
-    if (save) {
-      const next = this.greetingEl.textContent.replace(/\s+/g, ' ').trim();
-      this.savedGreeting = next || DEFAULT_GREETING;
-      this.greetingEl.textContent = this.savedGreeting;
-      localStorage.setItem(GREETING_STORAGE_KEY, this.savedGreeting);
-    } else {
-      this.greetingEl.textContent = this.savedGreeting;
-    }
-  }
-
   syncFullscreenUI() {
     if (!this.btnFull) return;
     const active = Boolean(getFullscreenElement());
     this.btnFull.classList.toggle('active', active);
     this.btnFull.textContent = active ? '退出全屏' : '全屏';
-    this.btnFull.setAttribute('aria-label', active ? '退出全屏' : '切换全屏');
+    this.btnFull.setAttribute('aria-label', active ? '退出全屏' : '切換全屏');
   }
 
   syncSoundUI() {
@@ -826,10 +779,6 @@ export class Controls {
       this.startFireworks();
     });
 
-    this.selectQuality.addEventListener('change', (e) => {
-      this.experience.setQuality(e.target.value);
-    });
-
     this.btnCam.addEventListener('click', () => {
       this.handController.toggle();
     });
@@ -843,8 +792,6 @@ export class Controls {
     });
 
     this.btnPhotos?.addEventListener('click', () => this.openPhotoModal());
-    this.btnBlessing?.addEventListener('click', () => this.openBlessingModal());
-    this.poetryLetter?.addEventListener('click', () => this.openBlessingModal());
     this.btnBlessingClose?.addEventListener('click', () => this.closeBlessingModal());
     this.btnBlessingCancel?.addEventListener('click', () => this.closeBlessingModal());
     this.blessingModal?.addEventListener('click', (e) => {
@@ -931,13 +878,6 @@ export class Controls {
       this.refreshPhotoUI();
     });
 
-    this.btnReset.addEventListener('click', () => {
-      const prevMode = this.experience.mode;
-      this.experience.resetView();
-      this.syncModeUI();
-      if (prevMode !== 'TREE') this.sound?.playSfx('gather');
-    });
-
     this.btnFull.addEventListener('click', () => this._toggleFullscreen());
     document.addEventListener('fullscreenchange', () => this.syncFullscreenUI());
     document.addEventListener('webkitfullscreenchange', () => this.syncFullscreenUI());
@@ -946,20 +886,8 @@ export class Controls {
     this.btnSound?.addEventListener('click', () => this.sound?.toggle());
     this.btnMusicNext?.addEventListener('click', () => this._switchTrack());
 
-    this.greetingEl.addEventListener('click', () => this._beginEditGreeting());
-    this.greetingEl.addEventListener('blur', () => this._finishEditGreeting(true));
-    this.greetingEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        this._finishEditGreeting(true);
-      } else if (e.key === 'Escape') {
-        e.preventDefault();
-        this._finishEditGreeting(false);
-      }
-    });
-
     document.addEventListener('keydown', (e) => {
-      if (this.editingGreeting || document.getElementById('tree-share-dialog').open) return;
+      if (document.getElementById('tree-share-dialog').open) return;
       if (e.key === 'Escape') {
         if (this.blessingModal && !this.blessingModal.classList.contains('hidden')) {
           this.closeBlessingModal();
@@ -996,11 +924,6 @@ export class Controls {
       } else if (k === 't' || k === '1') {
         const prevMode = this.experience.mode;
         this.experience.setMode('TREE');
-        this.syncModeUI();
-        if (prevMode !== 'TREE') this.sound?.playSfx('gather');
-      } else if (k === 'r') {
-        const prevMode = this.experience.mode;
-        this.experience.resetView();
         this.syncModeUI();
         if (prevMode !== 'TREE') this.sound?.playSfx('gather');
       } else if (k === 'i') {

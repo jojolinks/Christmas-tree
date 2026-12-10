@@ -8,7 +8,6 @@ test('the scene keeps the fixed violet theme when another valid theme is request
   experience.themeId = FIXED_THEME_ID;
   experience.targetTheme = THEMES[FIXED_THEME_ID];
   experience.photoWall = { setThemeAccent() { assert.fail('theme must not change'); } };
-  experience._emitStatus = () => {};
 
   experience.setTheme('pinkGold');
 

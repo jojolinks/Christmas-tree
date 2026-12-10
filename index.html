@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="referrer" content="no-referrer" />
-  <title>Galaxy Christmas Tree · 星河粒子圣诞树</title>
+  <title>Galaxy Christmas Tree · 星河粒子聖誕樹</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/long-cang/index.css" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes/index.css" media="print" onload="this.media='all'" />
@@ -18,35 +18,25 @@
   </noscript>
 </head>
 <body class="intro-pending">
-  <canvas id="scene" aria-label="3D 星河粒子圣诞树交互画布" tabindex="0"></canvas>
+  <canvas id="scene" aria-label="3D 星河粒子聖誕樹交互畫布" tabindex="0"></canvas>
 
   <h1
     id="greeting"
     class="greeting"
-    title="点击编辑祝福语（Enter 确认）"
-    aria-label="圣诞祝福语，点击可修改"
+    aria-label="聖誕祝福语"
   >Merry Christmas</h1>
 
-  <div class="toolbar" role="toolbar" aria-label="圣诞树控制栏">
-    <button id="btn-rotate" class="tool-btn icon-btn" title="暂停/继续旋转 (Space)" aria-label="暂停自动旋转">❚❚</button>
-    <button id="btn-replay" class="tool-btn icon-btn" title="重播开场动画 (I)" aria-label="重播开场动画">✦</button>
-    <button id="btn-mode" class="tool-btn" title="切换圣诞树与星云散开 (X)" aria-label="切换树形或星云模式">
-      <span id="mode-label">星云散开</span>
+  <div class="toolbar" role="toolbar" aria-label="聖誕樹控制欄">
+    <button id="btn-rotate" class="tool-btn icon-btn" title="暫停／繼續旋轉 (Space)" aria-label="暫停自動旋轉">❚❚</button>
+    <button id="btn-replay" class="tool-btn icon-btn" title="重播開場動畫 (I)" aria-label="重播開場動畫">✦</button>
+    <button id="btn-mode" class="tool-btn" title="切換聖誕樹與星雲散開 (X)" aria-label="切換樹形或星雲模式">
+      <span id="mode-label">星雲散開</span>
     </button>
-    <button id="btn-photo-fireworks" class="tool-btn" type="button" aria-pressed="false">烟花秀</button>
+    <button id="btn-photo-fireworks" class="tool-btn" type="button" aria-pressed="false">煙花秀</button>
 
     <div class="divider" aria-hidden="true"></div>
 
     <div class="divider mobile-break" aria-hidden="true"></div>
-
-    <label class="quality-wrap" for="select-quality">
-      <span class="quality-title">画质</span>
-      <select id="select-quality" aria-label="渲染画质">
-        <option value="low">流畅</option>
-        <option value="medium" selected>标准</option>
-        <option value="high">精细</option>
-      </select>
-    </label>
 
     <button id="btn-cam" class="tool-btn cam-btn" title="开启摄像头手势交互" aria-label="开启或关闭手势控制">
       <span class="cam-dot" aria-hidden="true"></span>
@@ -56,21 +46,18 @@
       <span>照片</span>
       <span id="photo-badge" class="photo-badge hidden">0</span>
     </button>
-    <button id="btn-blessing" class="tool-btn" title="编辑开场结束后的祝福文字" aria-label="编辑祝福文字">祝福</button>
     <a id="make-own-tree" class="tool-btn hidden">制作我的圣诞树</a>
 
-    <button id="btn-reset" class="tool-btn" title="重置视角 (R)" aria-label="重置相机视角">重置</button>
     <button id="btn-toolbar-landscape" class="tool-btn" type="button" hidden>横屏</button>
-    <button id="btn-full" class="tool-btn" type="button" title="切换全屏 (F)" aria-label="切换全屏">全屏</button>
+    <button id="btn-full" class="tool-btn" type="button" title="切換全屏 (F)" aria-label="切換全屏">全屏</button>
     <button id="btn-music-next" class="tool-btn" type="button" title="切换内置圣诞曲目 (N)" aria-label="切换下一首圣诞曲目">切歌</button>
-    <button id="btn-toolbar-hide" class="tool-btn" title="隐藏控制栏 (H)" aria-label="收起设置">收起</button>
-    <div id="status" class="status">正在点亮星河…</div>
+    <button id="btn-toolbar-hide" class="tool-btn" title="隐藏控制欄 (H)" aria-label="收起設置">收起</button>
   </div>
-  <button id="btn-toolbar-show" class="toolbar-restore hidden" type="button" title="展开设置 (H)" aria-label="展开设置">
+  <button id="btn-toolbar-show" class="toolbar-restore hidden" type="button" title="展开設置 (H)" aria-label="展开設置">
     <svg class="toolbar-restore-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
     </svg>
-    <span class="toolbar-restore-label">设置</span>
+    <span class="toolbar-restore-label">設置</span>
   </button>
   <button id="btn-landscape" class="landscape-toggle" type="button" hidden>横屏</button>
   <button id="btn-sound" class="sound-toggle pending" type="button" title="音乐已默认开启，点击开始播放 (M)" aria-label="音乐已默认开启，点击开始播放" aria-pressed="true">
@@ -88,7 +75,7 @@
   </button>
 
   <div id="intro-poetry" class="intro-poetry hidden" aria-hidden="true">
-    <div id="poetry-letter" class="poetry-letter" title="点击编辑祝福文字">
+    <div id="poetry-letter" class="poetry-letter">
       <div id="poetry-to" class="poetry-to"></div>
       <div id="poetry-lines" class="poetry-lines"></div>
     </div>

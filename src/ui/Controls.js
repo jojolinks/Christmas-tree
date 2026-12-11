@@ -44,8 +44,6 @@ export class Controls {
     this.btnPhotoFireworks = document.getElementById('btn-photo-fireworks');
     this.modeLabel = document.getElementById('mode-label');
     this.btnCam = document.getElementById('btn-cam');
-    this.btnPhotos = document.getElementById('btn-photos');
-    this.photoBadge = document.getElementById('photo-badge');
     this.btnFull = document.getElementById('btn-full');
     this.btnToolbarHide = document.getElementById('btn-toolbar-hide');
     this.btnToolbarShow = document.getElementById('btn-toolbar-show');
@@ -507,8 +505,6 @@ export class Controls {
   refreshPhotoUI() {
     const items = this.experience.photoWall.items;
     const count = items.length;
-    this.photoBadge.textContent = String(count);
-    this.photoBadge.classList.toggle('hidden', count === 0);
 
     if (this.photoModalTitle) {
       this.photoModalTitle.textContent = this.shared
@@ -789,7 +785,6 @@ export class Controls {
       this.handController.stop();
     });
 
-    this.btnPhotos?.addEventListener('click', () => this.openPhotoModal());
     this.btnBlessingClose?.addEventListener('click', () => this.closeBlessingModal());
     this.btnBlessingCancel?.addEventListener('click', () => this.closeBlessingModal());
     this.blessingModal?.addEventListener('click', (e) => {

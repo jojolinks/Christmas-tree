@@ -118,10 +118,10 @@ export const THEMES = {
 export const FIXED_THEME_ID = 'violetNebula';
 
 export const QUALITY_PRESET = {
-  id: 'high',
-  scaleDesktop: 0.56,
-  scaleMobile: 0.35,
-  maxDpr: 1.5,
-  maxDim: 1920,
-  sizeBoost: 1.04,
+    id: 'high',
+    scaleDesktop: 0.56,
+    scaleMobile: 0.35,
+    maxDpr: 1.5,
+    maxDim: 1920,
+    sizeBoost: 1.04,
 };

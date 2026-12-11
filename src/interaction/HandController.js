@@ -93,11 +93,11 @@ export class HandController {
   async start() {
     if (this.enabled || this.loading) return;
     this.loading = true;
-    this.onStateChange({ active: false, loading: true, message: '请求摄像头权限…' });
+    this.onStateChange({ active: false, loading: true, message: '请求攝像頭权限…' });
 
     try {
       if (!navigator.mediaDevices?.getUserMedia) {
-        throw new Error('当前浏览器或非 HTTPS/Localhost 环境不支持摄像头调用');
+        throw new Error('当前浏览器或非 HTTPS/Localhost 环境不支持攝像頭调用');
       }
 
       this.stream = await navigator.mediaDevices.getUserMedia({
@@ -114,13 +114,13 @@ export class HandController {
       await this.video.play();
 
       if (!this.handLandmarker) {
-        this.onStateChange({ active: false, loading: true, progress: 2, message: '加载模型 0%…' });
+        this.onStateChange({ active: false, loading: true, progress: 2, message: '載入模型 0%…' });
         this.handLandmarker = await this._createLandmarker((pct) => {
           this.onStateChange({
             active: false,
             loading: true,
             progress: pct,
-            message: pct >= 100 ? '初始化手势引擎…' : `加载模型 ${pct}%…`,
+            message: pct >= 100 ? '初始化手勢引擎…' : `載入模型 ${pct}%…`,
           });
         });
       }
@@ -129,8 +129,8 @@ export class HandController {
       this.loading = false;
       this.lastVideoTime = -1;
       this.lastFrameTs = performance.now();
-      this.onStateChange({ active: true, loading: false, progress: null, message: '摄像头已开启' });
-      this._emitLabel('等待手势…', false);
+      this.onStateChange({ active: true, loading: false, progress: null, message: '攝像頭以開啟' });
+      this._emitLabel('等待手勢…', false);
       this._loop();
     } catch (err) {
       this.stop();
@@ -166,7 +166,7 @@ export class HandController {
         const { loaderFile, wasmFile } = await this._resolveWasmFilenames();
         await mediaPipeAssetLoader.loadBundle({ loaderFile, wasmFile });
       } catch {
-        // 静默预加载失败时不干扰主画面与用户交互
+        // 静默预加载失败时不干扰主画面与用户互動
       }
     };
 
@@ -221,15 +221,15 @@ export class HandController {
   _friendlyError(err) {
     const name = err?.name || '';
     if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-      return '未获得摄像头权限，请在浏览器地址栏允许访问后重试。';
+      return '未授予相機權限,請在瀏覽器網址列中允許存取後重試。';
     }
     if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-      return '未检测到可用摄像头设备，仍可直接使用鼠标/触控交互。';
+      return '未檢測到攝像頭設備，仍可直接使用鼠標／觸控互動。';
     }
     if (name === 'NotReadableError') {
-      return '摄像头正被其他程序占用，请关闭占用后重试。';
+      return '攝像頭正被其他程序占用，請關閉占用後重試。';
     }
-    return err?.message || '无法启动手势识别，请检查网络或浏览器权限。';
+    return err?.message || '無法啟動手勢識別，請檢查網絡或瀏覽器權限。';
   }
 
   _emitLabel(text, detected) {
@@ -289,7 +289,7 @@ export class HandController {
       this.fireworksGesture = null;
       this.isPinching = false;
       this.pinchReleaseSince = 0;
-      this._emitLabel('未检测到手掌', false);
+      this._emitLabel('未檢測到手掌', false);
       return;
     }
 
@@ -354,7 +354,7 @@ export class HandController {
       Math.min(1, (this.smoothedPalmSpan - 0.12) / (0.40 - 0.12))
     );
 
-    let label = '移手旋转 · 远近缩放';
+    let label = '移手旋轉 · 远近缩放旋轉';
 
     if (pinchRatio < 0.36) {
       this.pinchReleaseSince = 0;
@@ -390,13 +390,13 @@ export class HandController {
       if (this.isPinching) {
         this.pendingMode = null;
       } else if (fireworksLabel || fingerCount === 3) {
-        label = fireworksLabel || '稳住三指 · 准备烟花';
+        label = fireworksLabel || '稳住三指 · 準備烟花';
         this.pendingMode = null;
       } else if (openScore > 1.72) {
-        label = '张掌 · 星云散开';
+        label = '张掌 · 星云散開';
         this._debounceMode('SCATTER', now);
       } else if (openScore < 1.18) {
-        label = '握拳 · 聚合成树';
+        label = '握拳 · 聚合成樹';
         this._debounceMode('TREE', now);
       } else {
         this.pendingMode = null;
@@ -508,7 +508,7 @@ export class HandController {
       this.previewCtx.clearRect(0, 0, this.previewCanvas.width, this.previewCanvas.height);
     }
     this.onFrame(this.handState, 0);
-    this.onStateChange({ active: false, loading: false, message: '摄像头已关闭' });
+    this.onStateChange({ active: false, loading: false, message: '攝像頭已關閉' });
   }
 
   dispose() {

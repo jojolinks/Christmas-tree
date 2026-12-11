@@ -12,7 +12,8 @@ import {
 
 const GREETING_STORAGE_KEY = 'galaxy_tree_greeting';
 const BLESSING_STORAGE_KEY = 'galaxy_tree_blessing';
-const DEFAULT_GREETING = 'Merry Christmas';
+const DEFAULT_GREETING = '聖誕節快樂';
+const LEGACY_DEFAULT_GREETING = 'Merry Christmas';
 const INTRO_POETRY_HOLD_MS = 5_000;
 
 const DEFAULT_BLESSING = {
@@ -100,7 +101,10 @@ export class Controls {
     this.blessing = sharedTree ? sharedTree.blessing : this._loadBlessing();
     this._preloadBlessingFonts(this.blessing);
 
-    this.savedGreeting = (sharedTree ? sharedTree.greeting : localStorage.getItem(GREETING_STORAGE_KEY)) || DEFAULT_GREETING;
+    const storedGreeting = sharedTree ? sharedTree.greeting : localStorage.getItem(GREETING_STORAGE_KEY);
+    this.savedGreeting = storedGreeting && (sharedTree || storedGreeting !== LEGACY_DEFAULT_GREETING)
+      ? storedGreeting
+      : DEFAULT_GREETING;
 
     this._initGreeting();
     this._initHintText();

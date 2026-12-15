@@ -12,7 +12,8 @@ import {
 
 const GREETING_STORAGE_KEY = 'galaxy_tree_greeting';
 const BLESSING_STORAGE_KEY = 'galaxy_tree_blessing';
-const DEFAULT_GREETING = 'Merry Christmas';
+const DEFAULT_GREETING = '聖誕節快樂';
+const LEGACY_DEFAULT_GREETING = 'Merry Christmas';
 const INTRO_POETRY_HOLD_MS = 5_000;
 
 const DEFAULT_BLESSING = {
@@ -20,7 +21,7 @@ const DEFAULT_BLESSING = {
   lines: [
     '聖誕節快樂！',
     '新的一年要勇敢做自己呦，',
-    '認真吃飯睡好覺在，',
+    '認真吃飯睡好覺，',
     '永遠幸福。',
     '永遠向上啊。',
   ],
@@ -43,8 +44,6 @@ export class Controls {
     this.btnPhotoFireworks = document.getElementById('btn-photo-fireworks');
     this.modeLabel = document.getElementById('mode-label');
     this.btnCam = document.getElementById('btn-cam');
-    this.btnPhotos = document.getElementById('btn-photos');
-    this.photoBadge = document.getElementById('photo-badge');
     this.btnFull = document.getElementById('btn-full');
     this.btnToolbarHide = document.getElementById('btn-toolbar-hide');
     this.btnToolbarShow = document.getElementById('btn-toolbar-show');
@@ -100,7 +99,10 @@ export class Controls {
     this.blessing = sharedTree ? sharedTree.blessing : this._loadBlessing();
     this._preloadBlessingFonts(this.blessing);
 
-    this.savedGreeting = (sharedTree ? sharedTree.greeting : localStorage.getItem(GREETING_STORAGE_KEY)) || DEFAULT_GREETING;
+    const storedGreeting = sharedTree ? sharedTree.greeting : localStorage.getItem(GREETING_STORAGE_KEY);
+    this.savedGreeting = storedGreeting && (sharedTree || storedGreeting !== LEGACY_DEFAULT_GREETING)
+      ? storedGreeting
+      : DEFAULT_GREETING;
 
     this._initGreeting();
     this._initHintText();
@@ -503,8 +505,6 @@ export class Controls {
   refreshPhotoUI() {
     const items = this.experience.photoWall.items;
     const count = items.length;
-    this.photoBadge.textContent = String(count);
-    this.photoBadge.classList.toggle('hidden', count === 0);
 
     if (this.photoModalTitle) {
       this.photoModalTitle.textContent = this.shared
@@ -785,7 +785,6 @@ export class Controls {
       this.handController.stop();
     });
 
-    this.btnPhotos?.addEventListener('click', () => this.openPhotoModal());
     this.btnBlessingClose?.addEventListener('click', () => this.closeBlessingModal());
     this.btnBlessingCancel?.addEventListener('click', () => this.closeBlessingModal());
     this.blessingModal?.addEventListener('click', (e) => {

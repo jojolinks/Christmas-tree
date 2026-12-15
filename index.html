@@ -24,7 +24,7 @@
     id="greeting"
     class="greeting"
     aria-label="聖誕祝福语"
-  >Merry Christmas</h1>
+  >聖誕節快樂</h1>
 
   <div class="toolbar" role="toolbar" aria-label="聖誕樹控制欄">
     <button id="btn-rotate" class="tool-btn icon-btn" title="暫停／繼續旋轉 (Space)" aria-label="暫停自動旋轉">❚❚</button>
@@ -41,10 +41,6 @@
     <button id="btn-cam" class="tool-btn cam-btn" title="开启摄像头手势交互" aria-label="开启或关闭手势控制">
       <span class="cam-dot" aria-hidden="true"></span>
       <span>手势</span>
-    </button>
-    <button id="btn-photos" class="tool-btn" title="管理交互照片挂件 (G)" aria-label="管理照片挂件">
-      <span>照片</span>
-      <span id="photo-badge" class="photo-badge hidden">0</span>
     </button>
     <a id="make-own-tree" class="tool-btn hidden">制作我的圣诞树</a>
 
@@ -85,10 +81,10 @@
 
   <aside id="cam-hud" class="cam-hud hidden" aria-live="polite">
     <div class="cam-hud-header">
-      <span class="cam-hud-title">手势交互</span>
+      <span class="cam-hud-title">手势互動</span>
       <div class="cam-hud-actions">
-        <button id="btn-cam-collapse" class="cam-close cam-collapse-btn" title="收起或展开摄像头画面" aria-label="收起摄像头画面">收起</button>
-        <button id="btn-cam-close" class="cam-close" title="关闭摄像头" aria-label="关闭摄像头">×</button>
+        <button id="btn-cam-collapse" class="cam-close cam-collapse-btn" title="收起或展開攝像頭畫面" aria-label="收起攝像頭畫面">收起</button>
+        <button id="btn-cam-close" class="cam-close" title="關閉攝像頭" aria-label="關閉攝像頭">×</button>
       </div>
     </div>
     <div class="cam-preview-wrap">
@@ -101,12 +97,12 @@
     </div>
     <div id="cam-error" class="cam-error hidden"></div>
     <div class="gesture-legend">
-      <span>✊ 聚树</span>
-      <span>🖐 星云</span>
+      <span>✊ 聚樹</span>
+      <span>🖐 星雲</span>
       <span>🤏 抓照/星光</span>
-      <span>👋 旋转/远近缩放</span>
+      <span>👋 旋轉/遠近縮放</span>
       <span class="gesture-fireworks">
-        3 → 2 → 1 · 烟花秀<br>
+        3 → 2 → 1 · 煙花秀<br>
         <svg width="90" height="24" viewBox="0 0 90 24" role="img" aria-label="用同一只手伸出食指、中指和无名指，再依次收起无名指、中指">
           <defs>
             <g id="fireworks-hand-palm">
